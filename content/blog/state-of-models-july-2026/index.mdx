@@ -1,0 +1,34 @@
+import chart from "./chart.png";
+
+Every few months the "best model" conversation resets, and every few months I fall into the same trap: picking the model with the highest benchmark number and ignoring what it actually costs to get a task done. Benchmarks measure intelligence in a vacuum. They don't measure intelligence per dollar, which is the number that actually matters once you're running an agent that touches your codebase hundreds of times a day.
+
+So here's where things stand for developers in July 2026.
+
+## Chart: intelligence vs. cost per task
+
+<figure>
+  <Image src={chart} alt="Scatter plot titled 'Intelligence vs. Cost per Intelligence Index Task' from Artificial Analysis, plotting Artificial Analysis Intelligence Index against cost per task in USD on a log scale, across OpenAI, Anthropic, SpaceXAI, and Z AI models" />
+  <figcaption>Artificial Analysis Intelligence Index vs. weighted average cost per task, log scale. The green box marks the "most attractive quadrant" — high intelligence, low cost.</figcaption>
+</figure>
+
+This is the chart that prompted this post. Plot intelligence against cost per task instead of intelligence alone, and the picture changes completely. The most expensive models on the right side of the chart — Claude Fable 5 (with fallback) at roughly $2.70/task and Claude Opus 4.8 (max) near $1.70/task — aren't dramatically smarter than options costing a fifth as much. GPT-5.6 Sol (max) gets within a couple of points of Fable 5's score for under half the price.
+
+The standout is Grok 4.5 (high), sitting right at the edge of the green "most attractive quadrant" — an Intelligence Index around 54 for about $0.32/task, similar intelligence to models costing 3-5x more. GLM-5.2 (max) tells a similar story a little further down the curve.
+
+## The frontier is crowded, and closer than it looks
+
+Every lab has a range of reasoning-effort tiers now (OpenAI's low/medium/high/xhigh/max, similar tiers elsewhere), and the chart makes the shape of that tradeoff obvious: going from GPT-5.6 Sol (medium) to GPT-5.6 Sol (max) costs meaningfully more per task for a few extra points of intelligence. That's the diminishing-returns curve you're actually paying for at the high end, and it's worth asking, task by task, whether you need to be on it.
+
+## How I'm actually choosing models now
+
+A few rules of thumb I've settled into, looking at charts like this one:
+
+- **Reach for the flagship / max-effort tier for the small slice of work that's genuinely hard** — gnarly refactors, architecture decisions, debugging something that's resisted three other attempts. That's where the extra cost is buying something real.
+- **Default to a mid-effort tier for the bulk of agentic coding work.** That's consistently where the best intelligence-per-dollar sits — a few points below the frontier for a fraction of the cost.
+- **Push repetitive, high-volume tasks — lint fixes, boilerplate, simple test generation — down to the cheapest tier that still clears the bar.** The intelligence gap on these tasks is small enough that the cost gap dominates the decision.
+
+None of this is really about which lab "wins." It's about matching a task's actual difficulty to the cheapest model that can do it well, and only paying frontier prices for the work that needs frontier reasoning.
+
+## What to watch
+
+Price-per-task, not price-per-token, is becoming the number worth tracking. A cheaper model that needs three retries to get a task right isn't actually cheaper. As agentic coding tools get better at self-correction, the effective cost of a task is shifting away from sticker price and toward how many tokens (and how much wall-clock time) it takes a model to get something right the first time.
